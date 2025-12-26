@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andriescu Catalin | Premium Video Production & Editing</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES AND RESET --- */
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #161c2d;
+            --accent: #00d2ff;
+            --accent-hover: #0099ff;
+            --text-main: #ffffff;
+            --text-muted: #b1b1b1;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .dark-mode {
+            --bg-primary: #05070a;
+            --bg-secondary: #0d1117;
+            --accent: #33e0ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--text-main);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .section-padding { padding: 100px 0; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        header.scrolled {
+            background: rgba(10, 14, 23, 0.95);
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .nav-logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a:not(.btn):hover { color: var(--accent); }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- HERO --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #161c2d 0%, #0a0e17 100%);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* --- PROCESS --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .process-card {
+            background: var(--bg-secondary);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .process-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .process-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- PORTFOLIO --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            background: #000;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 210, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-item:hover img { transform: scale(1.05); }
+
+        .portfolio-overlay i {
+            font-size: 3rem;
+            color: #000;
+        }
+
+        /* --- PRICING --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: var(--bg-secondary);
+            padding: 3.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--glass);
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+            background: linear-gradient(145deg, #161c2d 0%, #0d121f 100%);
+            z-index: 10;
+        }
+
+        .pricing-card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .pricing-card .price-amount { font-size: 2.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem; }
+        .pricing-card .price-label { font-size: 1rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+        .pricing-list { margin-bottom: 2.5rem; text-align: left; }
+        .pricing-list li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+        .pricing-list i { color: var(--accent); }
+
+        /* --- CONTACT --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass);
+            color: #fff;
+            border-radius: 4px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .status-message {
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .status-success { background: #2ecc71; color: #fff; }
+        .status-error { background: #e74c3c; color: #fff; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 50px 0;
+            border-top: 1px solid var(--glass);
+            text-align: center;
+        }
+
+        /* --- UTILITY --- */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 992px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: scale(1); margin: 1rem 0; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: var(--bg-primary);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s;
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="nav-logo">ANDRIESCU <span>CATALIN</span></a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#process">Process</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Hire Me</a>
+            </nav>
+
+            <div class="controls">
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="reveal">Cinematic Editing <br> For Elite Brands.</h1>
+                <p class="reveal">Over 14 years of experience crafting visual narratives for Louis Vuitton, BMW, and high-profile entrepreneurs. I transform your vision into high-impact digital assets.</p>
+                <div class="reveal">
+                    <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands -->
+    <section style="background: var(--bg-secondary); padding: 40px 0;">
+        <div class="container">
+            <p style="text-align: center; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 20px;">Trusted By Global Leaders</p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; opacity: 0.6; filter: grayscale(1);">
+                <span style="font-weight: 800; font-size: 1.2rem;">LOUIS VUITTON</span>
+                <span style="font-weight: 800; font-size: 1.2rem;">BMW</span>
+                <span style="font-weight: 800; font-size: 1.2rem;">VIGGO</span>
+                <span style="font-weight: 800; font-size: 1.2rem;">DELONGHI</span>
+                <span style="font-weight: 800; font-size: 1.2rem;">BIGOTTI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">Elite Workflow</h2>
+            <div class="process-grid">
+                <div class="process-card reveal">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>The Vision</h3>
+                    <p>We discuss your brand goals and narrative. You bring the idea; I architect the visual flow.</p>
+                </div>
+                <div class="process-card reveal">
+                    <i class="fas fa-magic"></i>
+                    <h3>The Craft</h3>
+                    <p>Utilizing AI-powered workflows and 14 years of editing precision to build a masterpiece frame by frame.</p>
+                </div>
+                <div class="process-card reveal">
+                    <i class="fas fa-paper-plane"></i>
+                    <h3>The Impact</h3>
+                    <p>Final delivery of high-conversion assets ready for social, TV, or private distribution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title reveal">Selected Works</h2>
+            <div class="portfolio-grid">
+                <a href="https://www.youtube.com/watch?v=TFrlVvD1fj8" target="_blank" class="portfolio-item reveal">
+                    <img src="1.jpg" alt="Work 1">
+                    <div class="portfolio-overlay"><i class="fas fa-play"></i></div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=GCLLNtH14vg" target="_blank" class="portfolio-item reveal">
+                    <img src="2.jpg" alt="Work 2">
+                    <div class="portfolio-overlay"><i class="fas fa-play"></i></div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=C85BFepFGOo" target="_blank" class="portfolio-item reveal">
+                    <img src="3.jpg" alt="Work 3">
+                    <div class="portfolio-overlay"><i class="fas fa-play"></i></div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=HDf7gXcx_ro" target="_blank" class="portfolio-item reveal">
+                    <img src="4.jpg" alt="Work 4">
+                    <div class="portfolio-overlay"><i class="fas fa-play"></i></div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=G_7iGjwy9Wg" target="_blank" class="portfolio-item reveal">
+                    <img src="5.jpg" alt="Work 5">
+                    <div class="portfolio-overlay"><i class="fas fa-play"></i></div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=mEGfwrZ-_uc" target="_blank" class="portfolio-item reveal">
+                    <img src="6.jpg" alt="Work 6">
+                    <div class="portfolio-overlay"><i class="fas fa-play"></i></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section-padding">
+        <div class="container">
+            <h2 class="section-title reveal">Project Solutions</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3>Small Pack</h3>
+                    <div class="price-amount">250€</div>
+                    <ul class="pricing-list">
+                        <li><i class="fas fa-check"></i> Professional Editing</li>
+                        <li><i class="fas fa-check"></i> Short-form Content</li>
+                        <li><i class="fas fa-check"></i> 48h Delivery</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%;">Select</a>
+                </div>
+                <div class="pricing-card featured reveal">
+                    <h3>Master Pack</h3>
+                    <div class="price-amount">750€</div>
+                    <ul class="pricing-list">
+                        <li><i class="fas fa-check"></i> Premium Production</li>
+                        <li><i class="fas fa-check"></i> AI Visual Enhancements</li>
+                        <li><i class="fas fa-check"></i> Sound Design</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%;">Choose Master</a>
+                </div>
+                <div class="pricing-card reveal">
+                    <h3>Medium Pack</h3>
+                    <div class="price-amount">500€</div>
+                    <ul class="pricing-list">
+                        <li><i class="fas fa-check"></i> Narrative Editing</li>
+                        <li><i class="fas fa-check"></i> Custom Motion Graphics</li>
+                        <li><i class="fas fa-check"></i> 2 Revision Rounds</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%;">Select</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title reveal">Let's Create Together</h2>
+            <div class="contact-wrapper">
+                <div class="reveal">
+                    <h3>Contact Details</h3>
+                    <p style="margin: 1.5rem 0; color: var(--text-muted);">Ready to take your project to the next level? Reach out directly or use the form.</p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <p><i class="fas fa-envelope" style="color: var(--accent); margin-right: 10px;"></i> andriescu_catalin86@yahoo.com</p>
+                        <p><i class="fas fa-globe" style="color: var(--accent); margin-right: 10px;"></i> International — Remote — Online</p>
+                    </div>
+                </div>
+
+                <!-- Functional Contact Form using Formspree -->
+                <form id="contactForm" action="https://formspree.io/f/xvgznooz" method="POST" class="contact-form reveal">
+                    <input type="hidden" name="_replyto" value="andriescu_catalin86@yahoo.com">
+                    <input type="hidden" name="_subject" value="New Portfolio Inquiry">
+                    
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Send Message</button>
+                    <div id="status" class="status-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">ANDRIESCU <span>CATALIN</span></div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">&copy; <span id="year"></span> Andriescu Catalin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <script>
+        // Form Logic
+        const form = document.getElementById("contactForm");
+        const status = document.getElementById("status");
+        const submitBtn = document.getElementById("submitBtn");
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+            
+            const data = new FormData(event.target);
+            fetch(event.target.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    status.innerHTML = "Thanks! Your message has been sent.";
+                    status.className = "status-message status-success";
+                    status.style.display = "block";
+                    form.reset();
+                    submitBtn.textContent = "Message Sent";
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            status.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+                        } else {
+                            status.innerHTML = "Oops! There was a problem submitting your form";
+                        }
+                    });
+                    status.className = "status-message status-error";
+                    status.style.display = "block";
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Send Message";
+                }
+            }).catch(error => {
+                status.innerHTML = "Oops! There was a problem connecting to the server";
+                status.className = "status-message status-error";
+                status.style.display = "block";
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Send Message";
+            });
+        }
+        form.addEventListener("submit", handleSubmit);
+
+        // Header and Scroll Logic
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const btt = document.getElementById('backToTop');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+            btt.classList.toggle('visible', window.scrollY > 500);
+        });
+
+        document.getElementById('backToTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Reveal Logic
+        const reveal = () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        // Nav Toggle
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('navLinks');
+        hamburger.onclick = () => {
+            nav.classList.toggle('active');
+            hamburger.querySelector('i').classList.toggle('fa-bars');
+            hamburger.querySelector('i').classList.toggle('fa-times');
+        };
+
+        // Theme Toggle
+        document.getElementById('themeToggle').onclick = function() {
+            document.body.classList.toggle('dark-mode');
+            this.querySelector('i').classList.toggle('fa-moon');
+            this.querySelector('i').classList.toggle('fa-sun');
+        };
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
